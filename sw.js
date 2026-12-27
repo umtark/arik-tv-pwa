@@ -2,7 +2,7 @@
 // Amac: ana ekrana eklendiginde tam ekran acilmasi ve ag yokken kabugun gelmesi.
 // Yayin akislari onbellege ALINMAZ (buyuk ve telifli icerik).
 
-const CACHE = "arik-tv-shell-v1";
+const CACHE = "arik-tv-shell-v2";
 const SHELL = ["./", "./index.html", "./app.js", "./manifest.json"];
 
 self.addEventListener("install", event => {
