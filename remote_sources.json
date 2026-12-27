@@ -1,0 +1,673 @@
+{
+  "sources": [],
+  "streams": [
+    {
+      "name": "Trace Sportstars",
+      "url": "https://trace-sportstars-samsungnz.amagi.tv/playlist.m3u8",
+      "group": "General",
+      "country": "TR",
+      "websiteUrl": "",
+      "referer": "https://google.com/",
+      "xRequestedWith": "XMLHttpRequest",
+      "userAgent": "Mozilla/5.0 (Linux; Android 13; SM-S908U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/106.0.0.0 Mobile Safari/537.36"
+    },
+    {
+      "name": "Tlc",
+      "url": "https://dogus.daioncdn.net/tlc/tlc.m3u8?ce=3&app=1aca0aa1-06e3-41ff-a8e5-38d7df475469",
+      "group": "General",
+      "country": "TR",
+      "referer": "https://www.tlctv.com.tr/canli-izle",
+      "xRequestedWith": "XMLHttpRequest",
+      "userAgent": "Mozilla/5.0 (Linux; Android 13; SM-S908U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/106.0.0.0 Mobile Safari/537.36"
+    },
+    {
+      "name": "Dmax",
+      "url": "https://dogus.daioncdn.net/dmax/dmax.m3u8?ce=3&app=5a02c599-d17e-4982-9b04-090934d51af7",
+      "group": "General",
+      "country": "TR",
+      "referer": "https://www.dmax.com.tr/canli-izle",
+      "xRequestedWith": "XMLHttpRequest",
+      "userAgent": "Mozilla/5.0 (Linux; Android 13; SM-S908U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/106.0.0.0 Mobile Safari/537.36"
+    },
+    {
+      "name": "TRT Belgesel",
+      "url": "https://tv-trtbelgesel-dash.medya.trt.com.tr/master.mpd",
+      "group": "General",
+      "country": "TR",
+      "referer": "https://www.trt1.com.tr/Canli-izle",
+      "xRequestedWith": "XMLHttpRequest",
+      "userAgent": "Mozilla/5.0 (Linux; Android 13; SM-S908U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/106.0.0.0 Mobile Safari/537.36"
+    },
+    {
+      "name": "Trace Urban",
+      "url": "https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg01076-lightningintern-traceurban-samsungnz/playlist.m3u8",
+      "group": "General",
+      "country": "TR",
+      "websiteUrl": "",
+      "referer": "https://cdn-apse1-prod.tsv2.amagi.tv/",
+      "xRequestedWith": "XMLHttpRequest",
+      "userAgent": "Mozilla/5.0 (Linux; Android 13; SM-S908U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/106.0.0.0 Mobile Safari/537.36"
+    },
+    {
+      "name": "Showtv",
+      "url": "https://ciner.daioncdn.net/showtv/showtv.m3u8?ce=3&app=4bc856ef-4c68-4a94-bc87-37dfaaa66558&st=RBzhSuGauna0OGld-DJUVA&e=1664766175&tv=1",
+      "group": "General",
+      "country": "TR",
+      "websiteUrl": ""
+    },
+    {
+      "name": "Tv 8",
+      "url": "https://tv8.daioncdn.net/tv8/tv8.m3u8?app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3&ppid=5c5fc8882ac3f1ca787c36fe4d2287c3",
+      "group": "General",
+      "country": "TR",
+      "websiteUrl": ""
+    },
+    {
+      "name": "Halktv",
+      "url": "https://halktv.daioncdn.net/halktv/halktv.m3u8?app=c86957d3-74a7-44da-9ad2-dc358c769609&ce=3",
+      "group": "General",
+      "country": "TR",
+      "websiteUrl": ""
+    },
+    {
+      "name": "TRT Çocuk",
+      "url": "https://tv-trtcocuk.medya.trt.com.tr/master.m3u8",
+      "group": "General",
+      "country": "TR",
+      "websiteUrl": ""
+    },
+    {
+      "name": "TRT Diyanet Çocuk",
+      "url": "https://tv-trtdiyanetcocuk.medya.trt.com.tr/master.m3u8",
+      "group": "General",
+      "country": "TR",
+      "websiteUrl": ""
+    },
+    {
+      "name": "Bbcearth",
+      "url": "https://pingal.cyou/static/bbcearth/index.m3u8?md5=9Sqv3kXw47juNRXctZHyPw&expires=1796574919",
+      "group": "General",
+      "country": "TR",
+      "websiteUrl": "",
+      "referer": "https://google.com/",
+      "xRequestedWith": "XMLHttpRequest",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0"
+    },
+    {
+      "name": "Natgeowild",
+      "url": "https://pingal.cyou/static/natgeowild/index.m3u8?md5=oZvrAJKEGQ6sLTmf0zLf_Q&expires=1796574832",
+      "group": "General",
+      "country": "TR",
+      "websiteUrl": "",
+      "referer": "https://google.com/",
+      "xRequestedWith": "XMLHttpRequest",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0"
+    },
+    {
+      "name": "Docubox",
+      "url": "https://pingal.cyou/static/docubox/index.m3u8?md5=uqjkbqvQPs-wZdCU2oDlwA&expires=1796574931",
+      "group": "General",
+      "country": "TR",
+      "websiteUrl": "",
+      "referer": "https://google.com/",
+      "xRequestedWith": "XMLHttpRequest",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0"
+    },
+    {
+      "name": "Fastfunbox",
+      "url": "https://pingal.cyou/static/fastfunbox/index.m3u8?md5=MbZYJ-WYYkYTi_uE4g_QoA&expires=1796574940",
+      "group": "General",
+      "country": "TR",
+      "websiteUrl": "",
+      "referer": "https://google.com/",
+      "xRequestedWith": "XMLHttpRequest",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0"
+    },
+    {
+      "name": "TRH TV",
+      "url": "https://pingal.cyou/static/TRH_TV/index.m3u8?md5=1fP5jef82BURi6FDN9GICg&expires=1796574782",
+      "group": "General",
+      "country": "TR",
+      "websiteUrl": "",
+      "referer": "https://google.com/",
+      "xRequestedWith": "XMLHttpRequest",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0"
+    },
+    {
+      "name": "Natgeo",
+      "url": "https://pingal.cyou/static/natgeo/index.m3u8?md5=Fvz3cxsxO2dpIpSJKB-y4Q&expires=1796579527",
+      "group": "General",
+      "country": "TR",
+      "websiteUrl": "",
+      "referer": "https://google.com/",
+      "xRequestedWith": "XMLHttpRequest",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0"
+    },
+    {
+      "name": "Animaux",
+      "url": "https://pingal.cyou/static/animaux/index.m3u8?md5=K3HE-yQOr4gCxMiR5tJf3Q&expires=1796574788",
+      "group": "General",
+      "country": "TR",
+      "websiteUrl": "",
+      "referer": "https://google.com/",
+      "xRequestedWith": "XMLHttpRequest",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0"
+    },
+    {
+      "name": "Viasat Explore",
+      "url": "https://da9c49fa.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLXBsX1ZpYXNhdEV4cGxvcmVfSExT/playlist.m3u8",
+      "group": "General",
+      "country": "TR",
+      "websiteUrl": "",
+      "referer": "https://google.com/",
+      "xRequestedWith": "XMLHttpRequest",
+      "userAgent": "Mozilla/5.0 (Linux; Android 13; SM-S908U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/106.0.0.0 Mobile Safari/537.36"
+    },
+    {
+      "name": "Viasathistory",
+      "url": "https://pingal.cyou/static/viasathistory/index.m3u8?md5=WfDvQXvBfhqGUVObQwnguw&expires=1796574911",
+      "group": "General",
+      "country": "TR",
+      "websiteUrl": "",
+      "referer": "https://google.com/",
+      "xRequestedWith": "XMLHttpRequest",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0"
+    },
+    {
+      "name": "Discoverychannel",
+      "url": "https://pingal.cyou/static/discoverychannel/index.m3u8?md5=SLGBWPP2-JcmS3GMylheDg&expires=1796574922",
+      "group": "General",
+      "country": "TR",
+      "websiteUrl": "",
+      "referer": "https://google.com/",
+      "xRequestedWith": "XMLHttpRequest",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0"
+    },
+    {
+      "name": "Babytv",
+      "url": "https://mybestdesigns.cfd/static/babytv/index.m3u8?md5=hwy5_mPaHFurBPFQnDOIqA&expires=1796521072",
+      "group": "General",
+      "country": "TR",
+      "websiteUrl": ""
+    },
+    {
+      "name": "Cartoonnetwork",
+      "url": "https://mybestdesigns.cfd/static/cartoonnetwork/index.m3u8?md5=FCLA2RAOqEDmhA04X40glg&expires=1796520588",
+      "group": "General",
+      "country": "TR",
+      "websiteUrl": ""
+    },
+    {
+      "name": "Canli Kanal",
+      "url": "https://mybestdesigns.cfd/...",
+      "group": "General",
+      "country": "TR",
+      "websiteUrl": ""
+    },
+    {
+      "name": "Habitat",
+      "url": "https://pingal.cyou/static/habitat/index.m3u8?md5=UkRnOfEVDD4QoMhuTqusDQ&expires=1796574793",
+      "group": "General",
+      "country": "TR",
+      "websiteUrl": "",
+      "referer": "https://google.com/",
+      "xRequestedWith": "XMLHttpRequest",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0"
+    },
+    {
+      "name": "Minikago",
+      "url": "https://mybestdesigns.cfd/static/minikago/index.m3u8?md5=zr_lJtGE_CUioAPlRO7sZg&expires=1796520929",
+      "group": "General",
+      "country": "TR",
+      "websiteUrl": ""
+    },
+    {
+      "name": "Disneyjunior",
+      "url": "https://mybestdesigns.cfd/static/disneyjunior/index.m3u8?md5=kzT-c10soaTnneKE2SJZSA&expires=1796521011",
+      "group": "General",
+      "country": "TR",
+      "websiteUrl": ""
+    },
+    {
+      "name": "Animal",
+      "url": "https://pingal.cyou/static/animal/index.m3u8?md5=ST3wnRLpGVaK5pxe10LhBA&expires=1796574951",
+      "group": "General",
+      "country": "TR",
+      "websiteUrl": "",
+      "referer": "https://google.com/",
+      "xRequestedWith": "XMLHttpRequest",
+      "userAgent": "Mozilla/5.0 (Linux; Android 13; SM-S908U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/106.0.0.0 Mobile Safari/537.36"
+    },
+    {
+      "name": "Historychannel",
+      "url": "https://pingal.cyou/static/historychannel/index.m3u8?md5=TDPMjWq6f-Qp2uRHtAPwUw&expires=1796574917",
+      "group": "General",
+      "country": "TR",
+      "websiteUrl": "",
+      "referer": "https://google.com/",
+      "xRequestedWith": "XMLHttpRequest",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0"
+    },
+    {
+      "name": "Boomerang",
+      "url": "https://mybestdesigns.cfd/static/boomerang/index.m3u8?md5=-698p0Lb-40JCYE3vqxYsQ&expires=1796520981",
+      "group": "General",
+      "country": "TR",
+      "websiteUrl": ""
+    },
+    {
+      "name": "Smartcocuk",
+      "url": "https://mybestdesigns.cfd/static/smartcocuk/index.m3u8?md5=K3YBZifTdA3yPSWZici9sw&expires=1796521065",
+      "group": "General",
+      "country": "TR",
+      "websiteUrl": ""
+    },
+    {
+      "name": "Minikacocuk",
+      "url": "https://mybestdesigns.cfd/static/minikacocuk/index.m3u8?md5=-KhaMkbg4xD6Jtlizd4iUQ&expires=1796520914",
+      "group": "General",
+      "country": "TR",
+      "websiteUrl": ""
+    },
+    {
+      "name": "Discovery Science",
+      "url": "https://pingal.cyou/static/discoveryscience/index.m3u8?md5=ZfQua1sjFvtEdMOYrXcKFw&expires=1796574928",
+      "group": "Belgesel",
+      "country": "TR",
+      "referer": "https://google.com/",
+      "xRequestedWith": "XMLHttpRequest",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0"
+    },
+    {
+      "name": "Love Nature",
+      "url": "https://pingal.cyou/static/lovenature/index.m3u8?md5=N8F0sVFOphZvywPf5wDfFw&expires=1796574946",
+      "group": "Belgesel",
+      "country": "TR",
+      "referer": "https://google.com/",
+      "xRequestedWith": "XMLHttpRequest",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0"
+    },
+    {
+      "name": "Bein Gurme",
+      "url": "https://pingal.cyou/static/gurme/index.m3u8?md5=uJhlQPtvobjD3nKclzc0Ng&expires=1796574954",
+      "group": "Belgesel",
+      "country": "TR",
+      "referer": "https://google.com/",
+      "xRequestedWith": "XMLHttpRequest",
+      "userAgent": "Mozilla/5.0 (Linux; Android 13; SM-S908U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/106.0.0.0 Mobile Safari/537.36"
+    },
+    {
+      "name": "Da Vinci",
+      "url": "https://pingal.cyou/static/davincilearning/index.m3u8?md5=C7QXgn3dZK92_dBqrPCJzg&expires=1796574960",
+      "group": "Belgesel",
+      "country": "TR",
+      "referer": "https://google.com/",
+      "xRequestedWith": "XMLHttpRequest",
+      "userAgent": "Mozilla/5.0 (Linux; Android 13; SM-S908U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/106.0.0.0 Mobile Safari/537.36"
+    },
+    {
+      "name": "Bein İZ",
+      "url": "https://pingal.cyou/static/iz/index.m3u8?md5=eiMWwfi_QWSpm7vy7Tc6Ag&expires=1796574997",
+      "group": "Belgesel",
+      "country": "TR",
+      "referer": "https://google.com/",
+      "xRequestedWith": "XMLHttpRequest",
+      "userAgent": "Mozilla/5.0 (Linux; Android 13; SM-S908U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/106.0.0.0 Mobile Safari/537.36"
+    },
+    {
+      "name": "TGRT Belgesel",
+      "url": "webview://https://www.tgrtbelgesel.com.tr/canli-yayin",
+      "websiteUrl": "https://www.tgrtbelgesel.com.tr/canli-yayin",
+      "group": "Belgesel",
+      "country": "TR"
+    },
+    {
+      "name": "Insight TV",
+      "url": "https://insighttv-samsungau.amagi.tv/playlist.m3u8",
+      "group": "Belgesel",
+      "country": "TR",
+      "referer": "https://insighttv-samsungau.amagi.tv/",
+      "xRequestedWith": "XMLHttpRequest",
+      "userAgent": "Mozilla/5.0 (Linux; Android 13; SM-S908U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/106.0.0.0 Mobile Safari/537.36"
+    },
+    {
+      "name": "4U TV",
+      "url": "https://hls.4utv.live/hls/stream.m3u8",
+      "group": "General",
+      "country": "TR",
+      "logo": "https://i.imgur.com/PexhKwp.png"
+    },
+    {
+      "name": "A2TV",
+      "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/a2tv/a2tv.m3u8",
+      "group": "General",
+      "country": "TR",
+      "logo": "https://iatv.tmgrup.com.tr/site/v2/a2tv/i/a2tv-logo.png"
+    },
+    {
+      "name": "AS TV",
+      "url": "https://live.artidijitalmedya.com/artidijital_astv/astv/playlist.m3u8",
+      "group": "General",
+      "country": "TR",
+      "logo": "https://asset.artidijitalmedya.com/image/188x188/channels/v1/logo_13.png"
+    },
+    {
+      "name": "Bi Kanal",
+      "url": "https://bikanal-live.ercdn.net/bikanal/bikanal.m3u8",
+      "group": "General",
+      "country": "TR",
+      "logo": "https://www.bikanal.com/frontend/img/logo.webp"
+    },
+    {
+      "name": "Cine 1",
+      "url": "https://canliyayin.cine1.com.tr/memfs/cbaef080-a742-4644-9e9e-2b9f6a5103c3.m3u8",
+      "group": "General",
+      "country": "TR",
+      "logo": "https://www.cine1.com.tr/img/cine1loogo.png"
+    },
+    {
+      "name": "ES TV",
+      "url": "https://live.artidijitalmedya.com/artidijital_estv/estv/playlist.m3u8",
+      "group": "General",
+      "country": "TR",
+      "logo": "https://i.imgur.com/epAEBrp.png"
+    },
+    {
+      "name": "Euro D",
+      "url": "https://live.duhnet.tv/S2/HLS_LIVE/eurodnp/playlist.m3u8",
+      "group": "General",
+      "country": "TR",
+      "logo": "https://i.imgur.com/x9kHsXo.png"
+    },
+    {
+      "name": "Eurosport 1 Turkiye",
+      "url": "https://vavoo.alwaysdata.net/resolver.php?url=https%3A%2F%2Fvavoo.to%2Fvavoo-iptv%2Fplay%2F207886293750ec015d3e85",
+      "group": "General",
+      "country": "TR",
+      "logo": "https://i.imgur.com/olQJgm7.png"
+    },
+    {
+      "name": "Kanal 15",
+      "url": "https://live.artidijitalmedya.com/artidijital_kanal15/kanal15/playlist.m3u8",
+      "group": "General",
+      "country": "TR",
+      "logo": "https://kanal15.com.tr/assets/logo-D_1WVj9x.png"
+    },
+    {
+      "name": "Aksu TV",
+      "url": "https://live.artidijitalmedya.com/artidijital_aksutv/aksutv/playlist.m3u8",
+      "group": "General",
+      "country": "TR"
+    },
+    {
+      "name": "Anadolu Net TV",
+      "url": "https://live.artidijitalmedya.com/artidijital_anadolunet/anadolunet/playlist.m3u8",
+      "group": "General",
+      "country": "TR"
+    },
+    {
+      "name": "BRT TV",
+      "url": "https://live.artidijitalmedya.com/artidijital_brtv/brtv/playlist.m3u8",
+      "group": "General",
+      "country": "TR"
+    },
+    {
+      "name": "Çiftçi TV",
+      "url": "https://live.artidijitalmedya.com/artidijital_ciftcitv/ciftcitv/playlist.m3u8",
+      "group": "General",
+      "country": "TR"
+    },
+    {
+      "name": "Deniz Postası TV",
+      "url": "https://live.artidijitalmedya.com/artidijital_denizpostasi/denizpostasi/playlist.m3u8",
+      "group": "General",
+      "country": "TR"
+    },
+    {
+      "name": "Diyar TV",
+      "url": "https://live.artidijitalmedya.com/artidijital_diyartv/diyartv/playlist.m3u8",
+      "group": "General",
+      "country": "TR"
+    },
+    {
+      "name": "Erciyes TV",
+      "url": "https://live.artidijitalmedya.com/artidijital_erciyestv/erciyestv/playlist.m3u8",
+      "group": "General",
+      "country": "TR"
+    },
+    {
+      "name": "ER TV",
+      "url": "https://live.artidijitalmedya.com/artidijital_ertv_new/ertv/playlist.m3u8",
+      "group": "General",
+      "country": "TR"
+    },
+    {
+      "name": "E TV",
+      "url": "https://live.artidijitalmedya.com/artidijital_etv/etv/playlist.m3u8",
+      "group": "General",
+      "country": "TR"
+    },
+    {
+      "name": "GRT",
+      "url": "https://live.artidijitalmedya.com/artidijital_grt/grt/playlist.m3u8",
+      "group": "General",
+      "country": "TR"
+    },
+    {
+      "name": "Hunat TV",
+      "url": "https://live.artidijitalmedya.com/artidijital_hunattv/hunattv/playlist.m3u8",
+      "group": "General",
+      "country": "TR"
+    },
+    {
+      "name": "Kanal 12",
+      "url": "https://live.artidijitalmedya.com/artidijital_kanal12/kanal12/playlist.m3u8",
+      "group": "General",
+      "country": "TR"
+    },
+    {
+      "name": "Kanal 23",
+      "url": "https://live.artidijitalmedya.com/artidijital_kanal23/kanal23/playlist.m3u8",
+      "group": "General",
+      "country": "TR"
+    },
+    {
+      "name": "Kanal 26",
+      "url": "https://live.artidijitalmedya.com/artidijital_kanal26/kanal26/playlist.m3u8",
+      "group": "General",
+      "country": "TR"
+    },
+    {
+      "name": "Kanal 58",
+      "url": "https://live.artidijitalmedya.com/artidijital_kanal58/kanal58/playlist.m3u8",
+      "group": "General",
+      "country": "TR"
+    },
+    {
+      "name": "Kanal Fırat",
+      "url": "https://live.artidijitalmedya.com/artidijital_kanalfirat/kanalfirat/playlist.m3u8",
+      "group": "General",
+      "country": "TR"
+    },
+    {
+      "name": "Kanal Plus",
+      "url": "https://live.artidijitalmedya.com/artidijital_kanalplus/kanalplus/mpeg/playlist.m3u8",
+      "group": "General",
+      "country": "TR"
+    },
+    {
+      "name": "Kanal V",
+      "url": "https://live.artidijitalmedya.com/artidijital_kanalv/kanalv/playlist.m3u8",
+      "group": "General",
+      "country": "TR"
+    },
+    {
+      "name": "Kay TV",
+      "url": "https://live.artidijitalmedya.com/artidijital_kaytv/kaytv/playlist.m3u8",
+      "group": "General",
+      "country": "TR"
+    },
+    {
+      "name": "Kent Türk TV",
+      "url": "https://live.artidijitalmedya.com/artidijital_kentturktv/kentturktv/playlist.m3u8",
+      "group": "General",
+      "country": "TR"
+    },
+    {
+      "name": "Konya Olay TV",
+      "url": "https://live.artidijitalmedya.com/artidijital_konyaolaytv/konyaolaytv/playlist.m3u8",
+      "group": "General",
+      "country": "TR"
+    },
+    {
+      "name": "Koza TV",
+      "url": "https://live.artidijitalmedya.com/artidijital_kozatv/kozatv/playlist.m3u8",
+      "group": "General",
+      "country": "TR"
+    },
+    {
+      "name": "Life TV",
+      "url": "https://live.artidijitalmedya.com/artidijital_lifetv/lifetv/playlist.m3u8",
+      "group": "General",
+      "country": "TR"
+    },
+    {
+      "name": "Mavi Karadeniz TV",
+      "url": "https://live.artidijitalmedya.com/artidijital_mavikaradeniz/mavikaradeniz/playlist.m3u8",
+      "group": "General",
+      "country": "TR"
+    },
+    {
+      "name": "Mercan TV",
+      "url": "https://live.artidijitalmedya.com/artidijital_mercantv/mercantv/playlist.m3u8",
+      "group": "General",
+      "country": "TR"
+    },
+    {
+      "name": "Olay Türk TV",
+      "url": "https://live.artidijitalmedya.com/artidijital_olayturk/olayturk/playlist.m3u8",
+      "group": "General",
+      "country": "TR"
+    },
+    {
+      "name": "On4 TV",
+      "url": "https://live.artidijitalmedya.com/artidijital_on4tv/on4tv/playlist.m3u8",
+      "group": "General",
+      "country": "TR"
+    },
+    {
+      "name": "Power Türk TV",
+      "url": "https://live.artidijitalmedya.com/artidijital_powerturktv/powerturktv/playlist.m3u8",
+      "group": "General",
+      "country": "TR"
+    },
+    {
+      "name": "Power TV",
+      "url": "https://live.artidijitalmedya.com/artidijital_powertv/powertv/playlist.m3u8",
+      "group": "General",
+      "country": "TR"
+    },
+    {
+      "name": "Sat7 Türk",
+      "url": "https://live.artidijitalmedya.com/artidijital_sat7turk/sat7turk/playlist.m3u8",
+      "group": "General",
+      "country": "TR"
+    },
+    {
+      "name": "Sun RTV",
+      "url": "https://live.artidijitalmedya.com/artidijital_sunrtv/sunrtv/playlist.m3u8",
+      "group": "General",
+      "country": "TR"
+    },
+    {
+      "name": "Su TV",
+      "url": "https://live.artidijitalmedya.com/artidijital_sutv/sutv/playlist.m3u8",
+      "group": "General",
+      "country": "TR"
+    },
+    {
+      "name": "Tempo TV",
+      "url": "https://live.artidijitalmedya.com/artidijital_tempotv/tempotv/playlist.m3u8",
+      "group": "General",
+      "country": "TR"
+    },
+    {
+      "name": "Ton TV",
+      "url": "https://live.artidijitalmedya.com/artidijital_tontv/tontv/playlist.m3u8",
+      "group": "General",
+      "country": "TR"
+    },
+    {
+      "name": "TV3",
+      "url": "https://live.artidijitalmedya.com/artidijital_tv3/tv3/playlist.m3u8",
+      "group": "General",
+      "country": "TR"
+    },
+    {
+      "name": "TV41",
+      "url": "https://live.artidijitalmedya.com/artidijital_tv41/tv41/playlist.m3u8",
+      "group": "General",
+      "country": "TR"
+    },
+    {
+      "name": "Urfanatik TV",
+      "url": "https://live.artidijitalmedya.com/artidijital_urfanatiktv/urfanatiktv/playlist.m3u8",
+      "group": "General",
+      "country": "TR"
+    },
+    {
+      "name": "Van 65 TV",
+      "url": "https://live.artidijitalmedya.com/artidijital_van65/van65/playlist.m3u8",
+      "group": "General",
+      "country": "TR"
+    },
+    {
+      "name": "Vuslat TV",
+      "url": "https://live.artidijitalmedya.com/artidijital_vuslattv/vuslattv/playlist.m3u8",
+      "group": "General",
+      "country": "TR"
+    },
+    {
+      "name": "Kayi TV",
+      "url": "https://mediaserver1.castpin.com/hls/kayitv/index.m3u8",
+      "group": "General",
+      "country": "TR",
+      "logo": "https://www.kayitv.tv/assets/kayi-tv-logo.png"
+    },
+    {
+      "name": "Moj TV",
+      "url": "https://mojhls.wns.live/hls/stream.m3u8",
+      "group": "General",
+      "country": "TR",
+      "logo": "https://tvmoj.com/wp-content/uploads/2026/02/logojadidmoj-1-300x143.png"
+    },
+    {
+      "name": "Pati TV",
+      "url": "https://patitv.radyotelekomtv.com:3958/live/patitvlive.m3u8",
+      "group": "General",
+      "country": "TR",
+      "logo": "https://patitv.com.tr/wp-content/themes/pati-tv/assets/img/logo-240.png"
+    },
+    {
+      "name": "Tivi 6",
+      "url": "https://live.artidijitalmedya.com/artidijital_tivi6/tivi6/playlist.m3u8",
+      "group": "General",
+      "country": "TR",
+      "logo": "https://i.imgur.com/Mbi0jbz.png"
+    },
+    {
+      "name": "Çay TV",
+      "url": "https://edge1.socialsmart.tv/caytv/bant1/playlist.m3u8",
+      "group": "General",
+      "country": "TR",
+      "logo": "https://i.imgur.com/ndupxwu.png"
+    },
+    {
+      "name": "Kral Pop TV",
+      "url": "https://dygedge.radyotvonline.net/kralpop/playlist.m3u8",
+      "group": "Music",
+      "country": "TR",
+      "logo": "https://i.imgur.com/ch365lh.png"
+    }
+  ]
+}
