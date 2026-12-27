@@ -226,6 +226,8 @@ function openChannel(ch) {
   startPlayback(ch, video);
 }
 
+let hls = null;
+
 function startPlayback(ch, video) {
   const canNativeHls = video.canPlayType("application/vnd.apple.mpegurl") !== "";
 
@@ -269,8 +271,6 @@ function showDelegate(ch, message) {
   box.appendChild(hint);
   box.style.display = "flex";
 }
-
-let hls = null;
 
 function stopPlayback() {
   if (hls) { hls.destroy(); hls = null; }
