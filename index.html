@@ -2,197 +2,190 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <meta name="theme-color" content="#10141B">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Arik TV">
+<meta name="apple-mobile-web-app-title" content="ARİK TV">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>Arik TV</title>
+<title>ARİK TV</title>
 <style>
-/* Renkler res/values/colors.xml ile ayni */
-:root {
-  --ui-background:#10141B;
-  --ui-surface:#191F29;
-  --ui-surface-soft:#222B38;
-  --ui-text:#F0F3F7;
-  --ui-text-secondary:#ADB9C9;
-  --ui-accent:#80D8CF;
-  --ui-on-accent:#073A37;
-  --ui-outline:#3A4759;
-  --ui-accent-soft:#173B3A;
+:root{
+  --bg:#10141B; --surface:#191F29; --surface-soft:#222B38;
+  --text:#F0F3F7; --text2:#ADB9C9; --accent:#80D8CF;
+  --on-accent:#073A37; --outline:#3A4759; --accent-soft:#173B3A;
 }
-* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-html, body { margin:0; height:100%; }
-body {
-  background:var(--ui-background); color:var(--ui-text);
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;height:100%;}
+body{
+  background:var(--bg); color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-  display:flex; flex-direction:column;
-  /* MainActivity: paddingHorizontal 20dp + safe area */
-  padding:calc(env(safe-area-inset-top) + 6px) 0 calc(env(safe-area-inset-bottom) + 10px);
+  display:flex; flex-direction:column; overflow:hidden;
+  padding-top:env(safe-area-inset-top);
 }
 
-/* --- Ust satir: baslik + ayar dugmesi (20dp yatay, 20sp baslik) --- */
-.row { display:flex; align-items:center; padding:0 20px; }
-.row h1 {
-  margin:0; font-size:20px; font-weight:500; letter-spacing:0;
-  flex:1;
-}
-.icon-btn {
-  width:44px; height:44px; margin-left:12px; flex:0 0 auto;
-  border:0; background:transparent; color:var(--ui-text);
-  border-radius:50%; font-size:20px; line-height:1;
+/* ---------- Ust bolum (activity_main.xml) ---------- */
+.top{padding:6px 20px 2px;display:flex;align-items:center;flex:0 0 auto;}
+.top h1{margin:0;font-size:24px;font-weight:700;letter-spacing:.4px;flex:1;color:var(--text);}
+.gear{
+  width:52px;height:52px;flex:0 0 auto;margin-left:12px;
+  border:1.5px solid var(--outline);border-radius:16px;
+  background:transparent;color:var(--text);font-size:24px;line-height:1;
 }
 
-/* --- Ayna dugmesi: OutlinedButton, cornerRadius 12dp, stroke ui_outline --- */
-.mirror {
-  display:block; width:100%;
-  margin:0 20px;
-  width:calc(100% - 40px);
-  min-height:36px; padding:0 16px;
-  background:transparent; color:var(--ui-accent);
-  border:1px solid var(--ui-outline); border-radius:12px;
-  font-size:14px; font-weight:500; text-align:center;
+.mirror{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  margin:6px 20px 0;width:calc(100% - 40px);min-height:48px;
+  background:transparent;color:var(--accent);
+  border:1px solid var(--outline);border-radius:12px;
+  font-size:16px;font-weight:500;
 }
+.mirror .ic{font-size:18px;}
 
-.section-title {
-  margin:6px 20px 0; font-size:15px; font-weight:500; color:var(--ui-text);
-}
+.section{margin:10px 20px 0;font-size:17px;font-weight:700;flex:0 0 auto;}
 
-/* --- Arama kutusu: OutlinedBox, 12dp kose, 48dp yukseklik --- */
-.search-wrap { position:relative; margin:4px 20px 0; }
-.search-wrap input {
-  width:100%; min-height:48px; padding:8px 40px 8px 40px;
-  background:transparent; color:var(--ui-text);
-  border:1px solid var(--ui-outline); border-radius:12px;
-  font-size:16px; outline:none;
+/* Arama kutusu: OutlinedBox 12dp kose, 48dp yukseklik */
+.search{position:relative;margin:8px 20px 0;flex:0 0 auto;}
+.search input{
+  width:100%;min-height:52px;padding:10px 44px;
+  background:transparent;color:var(--text);
+  border:1px solid var(--outline);border-radius:14px;font-size:16px;outline:none;
 }
-.search-wrap input:focus { border-color:var(--ui-accent); }
-.search-wrap .lens { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--ui-text-secondary); }
-.search-wrap .clear {
-  position:absolute; right:8px; top:50%; transform:translateY(-50%);
-  border:0; background:transparent; color:var(--ui-text-secondary);
-  font-size:18px; padding:6px 8px;
+.search input::placeholder{color:var(--text2);}
+.search input:focus{border-color:var(--accent);}
+.search .lens{position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  color:var(--text2);font-size:19px;pointer-events:none;}
+.search .clr{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  border:0;background:transparent;color:var(--text2);font-size:17px;padding:8px 10px;
 }
+#statusline{margin:4px 20px 0;font-size:12px;color:var(--text2);flex:0 0 auto;}
 
-#catalogStatus { padding:2px 20px 0; font-size:11px; color:var(--ui-text-secondary); }
+/* Geri satiri: kategori icinde (btnBackToCategories) */
+.back{
+  display:none;align-items:center;justify-content:center;gap:10px;
+  margin:8px 20px 0;width:calc(100% - 40px);min-height:48px;
+  background:transparent;color:var(--accent);
+  border:0;font-size:16px;font-weight:500;
+}
+.back.on{display:flex;}
 
-/* --- Kategori kutulari: item_category_tile, 14dp kose, 3dp aralik, 88dp min --- */
-nav {
-  display:flex; gap:6px; overflow-x:auto; padding:8px 20px 4px;
-  scrollbar-width:none;
+/* ---------- Kategori kutulari: 3 sutun, 14dp kose, 88dp min ---------- */
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
+  padding:8px 16px calc(env(safe-area-inset-bottom) + 20px);}
+#cats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
 }
-nav::-webkit-scrollbar { display:none; }
-nav button {
-  flex:0 0 auto; min-width:92px; min-height:88px;
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  gap:2px; padding:6px;
-  background:var(--ui-surface); color:var(--ui-text);
-  border:1px solid var(--ui-outline); border-radius:14px;
-  font-size:12px; font-weight:500;
+#cats button{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;min-height:104px;padding:8px 6px;
+  background:var(--surface);color:var(--text);
+  border:1px solid var(--outline);border-radius:14px;
+  font-size:14px;font-weight:700;line-height:1.15;text-align:center;
 }
-nav button .count { font-size:10px; color:var(--ui-text-secondary); font-weight:400; }
-nav button.on { border-color:var(--ui-accent); background:var(--ui-accent-soft); }
+#cats button .emj{font-size:26px;line-height:1;}
+#cats button .nm{max-width:100%;word-break:break-word;}
+#cats button .cnt{font-size:12px;font-weight:400;color:var(--text2);}
+#cats button.on{border-color:var(--accent);background:var(--accent-soft);}
 
-/* --- Kanal listesi: item_channel, 88dp min, 14dp kose, 8dp alt bosluk --- */
-main { flex:1; overflow-y:auto; padding:4px 12px 16px; }
-#list { list-style:none; margin:0; padding:0; }
-#list li {
-  display:flex; align-items:center; gap:14px;
-  min-height:88px; padding:12px; margin-bottom:8px;
-  background:var(--ui-surface);
-  border:1px solid var(--ui-outline); border-radius:14px;
+/* ---------- Kanal kartlari: 88dp min, 14dp kose, 80x64 logo ---------- */
+#list{list-style:none;margin:0;padding:0;}
+#list li{
+  display:flex;align-items:center;gap:14px;
+  min-height:88px;padding:12px;margin-bottom:8px;
+  background:var(--surface);border:1px solid var(--outline);border-radius:14px;
 }
-#list li:active { background:var(--ui-surface-soft); }
-#list li img {
-  width:80px; height:64px; flex:0 0 auto; padding:4px;
-  object-fit:contain; border-radius:10px; background:var(--ui-surface-soft);
+#list li:active{background:var(--surface-soft);}
+#list li img{
+  width:80px;height:64px;flex:0 0 auto;padding:4px;
+  object-fit:contain;border-radius:12px;background:var(--surface-soft);
+  border:1px solid var(--outline);
 }
-#list li .meta { flex:1; min-width:0; }
-#list li .name { font-size:16px; font-weight:500; }
-#list li .group { margin-top:4px; font-size:12px; color:var(--ui-text-secondary); }
-#list li .chev { color:var(--ui-text-secondary); margin-left:8px; font-size:20px; }
+#list li .ph{
+  width:80px;height:64px;flex:0 0 auto;border-radius:12px;
+  background:var(--surface-soft);border:1px solid var(--outline);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text2);font-size:26px;
+}
+#list li .meta{flex:1;min-width:0;}
+#list li .nm{font-size:17px;font-weight:500;overflow-wrap:anywhere;}
+#list li .grp{margin-top:4px;font-size:13px;color:var(--text2);}
+#list li .chev{color:var(--text2);font-size:22px;margin-left:8px;}
 
-#status { padding:24px; text-align:center; color:var(--ui-text-secondary); font-size:16px; }
-footer { padding:10px 20px; text-align:center; font-size:12px; color:var(--ui-text-secondary); }
+#msg{padding:32px;text-align:center;color:var(--text2);font-size:16px;}
+.foot{padding:10px 20px;text-align:center;font-size:12px;color:var(--text2);flex:0 0 auto;}
 
-/* --- Oynatici: activity_player.xml, siyah zemin --- */
-#player { position:fixed; inset:0; background:#000; display:none; z-index:20; flex-direction:column; }
-#player.on { display:flex; }
-#player video { flex:1; width:100%; min-height:0; background:#000; }
+/* ---------- Oynatici (activity_player.xml) ---------- */
+#player{position:fixed;inset:0;background:#000;display:none;z-index:20;flex-direction:column;}
+#player.on{display:flex;}
+#player video{flex:1;width:100%;min-height:0;background:#000;object-fit:contain;}
+.bar{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 8px) 8px 8px;flex:0 0 auto;}
+.bar button{
+  width:48px;height:48px;flex:0 0 auto;border:0;border-radius:50%;
+  background:transparent;color:#fff;font-size:22px;
+}
+#ptitle{flex:1;color:#fff;font-size:19px;font-weight:700;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.controls{display:flex;height:52px;flex:0 0 auto;}
+.controls button{
+  flex:1;height:52px;border:0;background:transparent;color:#fff;font-size:22px;
+}
+.controls button:active{background:rgba(255,255,255,.1);}
 
-#bar {
-  display:flex; align-items:center; gap:10px; height:56px;
-  padding:0 8px calc(0px);
+#delegate{
+  position:absolute;inset:0;display:none;flex-direction:column;
+  align-items:center;justify-content:center;gap:14px;padding:28px;
+  background:rgba(0,0,0,.88);color:#fff;text-align:center;overflow-y:auto;
 }
-#bar button {
-  width:auto; min-width:44px; height:44px; border:0; border-radius:50%;
-  background:transparent; color:#fff; font-size:15px;
+#delegate p{margin:0;font-size:16px;line-height:1.4;}
+#delegate a{
+  display:block;min-width:250px;padding:14px 20px;
+  border:1px solid var(--accent);border-radius:12px;
+  color:var(--accent);text-decoration:none;font-size:15px;font-weight:500;
 }
-#title { flex:1; color:#fff; font-size:20px; font-weight:700;
-         overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-
-/* playback_portrait_controls: 48dp dugmeler, esit genislik */
-.controls { display:flex; height:48px; margin-top:8px; }
-.controls button {
-  flex:1; height:48px; border:0; background:transparent;
-  color:#fff; font-size:19px;
-}
-.controls button:active { background:rgba(255,255,255,.08); }
-
-#delegate {
-  position:absolute; inset:0; display:none; flex-direction:column;
-  align-items:center; justify-content:center; gap:12px;
-  padding:32px; background:rgba(0,0,0,.82); color:#fff; text-align:center;
-}
-#delegate p { margin:0; font-size:16px; }
-#delegate a {
-  display:block; min-width:240px; padding:13px 20px;
-  border:1px solid var(--ui-accent); border-radius:12px;
-  color:var(--ui-accent); text-decoration:none; font-size:15px; font-weight:500;
-}
-#delegate small { color:var(--ui-text-secondary); font-size:12px; max-width:320px; }
+#delegate small{color:var(--text2);font-size:12px;max-width:320px;line-height:1.4;}
 </style>
 </head>
 <body>
 
-<!-- activity_main.xml: libraryRoot -->
-<div class="row">
-  <h1>Arik TV</h1>
-  <button class="icon-btn" id="btnSettings" aria-label="Ayarlar">&#9881;</button>
+<div class="top">
+  <h1>ARİK TV</h1>
+  <button class="gear" id="btnSettings" aria-label="Ayarlar">&#9881;</button>
 </div>
 
-<button class="mirror" id="btnMirror">Ekrani yansit</button>
+<button class="mirror" id="btnMirror"><span class="ic">&#128421;</span> Ekran Yansıt</button>
 
-<div class="section-title">Kategoriler</div>
-<nav id="cats"></nav>
+<div class="section" id="sectionTitle">Kategoriler</div>
 
-<div class="search-wrap">
+<button class="back" id="btnBack">&#8592; Kategorilere dön</button>
+
+<div class="search">
   <span class="lens">&#128269;</span>
-  <input id="q" type="search" placeholder="Kanal ara" autocomplete="off" enterkeyhint="search">
-  <button class="clear" id="btnClear" aria-label="Temizle">&#10005;</button>
+  <input id="q" type="search" placeholder="Kanal, dizi veya film ara" autocomplete="off" enterkeyhint="search">
+  <button class="clr" id="btnClear" aria-label="Temizle">&#10005;</button>
 </div>
-<div id="catalogStatus"></div>
+<div id="statusline"></div>
 
-<main>
-  <div id="status">Kanallar yukleniyor…</div>
+<div class="scroll">
+  <div id="cats"></div>
+  <div id="msg"></div>
   <ul id="list"></ul>
-</main>
-<footer id="libraryFooter"></footer>
+</div>
 
-<!-- activity_player.xml: playbackRoot -->
+<div class="foot">&copy; Ümit Arık 2024 - 2026</div>
+
 <div id="player">
-  <div id="bar">
+  <div class="bar">
     <button id="close" aria-label="Geri">&#8592;</button>
-    <div id="title"></div>
+    <div id="ptitle"></div>
   </div>
   <video id="video" controls playsinline webkit-playsinline></video>
   <div class="controls">
-    <button id="btnPrev" aria-label="Onceki kanal">&#9198;</button>
+    <button id="btnPrev" aria-label="Önceki">&#9198;</button>
     <button id="btnPause" aria-label="Duraklat">&#10073;&#10073;</button>
     <button id="btnReconnect" aria-label="Yenile">&#8635;</button>
-    <button id="btnNext" aria-label="Sonraki kanal">&#9197;</button>
+    <button id="btnNext" aria-label="Sonraki">&#9197;</button>
   </div>
   <div id="delegate"></div>
 </div>
