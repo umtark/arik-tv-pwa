@@ -1,34 +1,60 @@
-// Arik TV PWA
+// ARİK TV PWA
 //
-// Kategori -> kanal listesi akisi MainActivity ile ayni:
-//   "Kategoriler" ekraninda kategori kutulari, kategori secilince kanal listesi.
-// Oynatma:
-//   1) Sayfa icinde dene (Safari yerlesik HLS / hls.js)
-//   2) Olmazsa harici oynaticiya devret; kanalin referer/userAgent basliklari
-//      harici oynaticiya parametre olarak verilir.
+// Metinler res/values/strings.xml ile birebir ayni:
+//   library_title, btn_mirror, search_hint, category_all, loading_channels,
+//   player_channel_count, no_search_results, playback_failed, source_pending,
+//   playback_unavailable, back_to_channels, reload_stream, library_footer ...
+//
+// Akis: kategori kutulari -> kanal listesi -> oynatici.
 
 const WORKER_BASE = "https://arik-tv-resolver.umtark3.workers.dev";
 const CATALOG_URL = "remote_sources.json";
 
-// Kendi yayin listemizdeki baslik zorunlu sunucular
+// strings.xml degerleri
+const S = {
+  libraryTitle: "ARİK TV",
+  btnMirror: "Ekran Yansıt",
+  btnSettings: "Ayarlar",
+  all: "Tümü",
+  searchHint: "Kanal, dizi veya film ara",
+  loadingChannels: "Kanal listesi yükleniyor…",
+  loadingStream: "Yayın yükleniyor…",
+  noSearchResults: "Bu filtreye uygun kayıt bulunamadı.",
+  noChannel: "Kanal listesi boş veya okunamadı.",
+  playbackFailed: "Bu kaynağın yayını açılamadı. Tekrar deneyebilirsiniz.",
+  playbackUnavailable: "Yayın sağlayıcısından çalışan bağlantı alınamadı. Yeni bağlantı veya erişilebilir yedek gerekiyor.",
+  sourcePending: "Yayın bağlantısı bekleniyor",
+  sourceNotResolved: "Bu kaydın yayın bağlantısı henüz çözülmedi veya süresi doldu.",
+  back: "‹ Geri",
+  backToChannels: "Kanal listesine dön",
+  reloadStream: "Yayını yeniden yükle",
+  playerChannels: "Kanallar",
+  channelCount: n => `${n} kanal`,
+  contentCount: n => `${n} içerik`,
+  categoryCount: (a, b) => `${a} kategori · ${b}`,
+  selectCategory: "Bir kategori seçin",
+  moveHint: "Kategori değiştirmek için kanala uzun basın.",
+  footer: () => `© Ümit Arik 2024 - ${new Date().getFullYear()}`
+};
+
 const HEADER_HOSTS = /daioncdn|dizifilmbox|sprbox|ecanlitvizle|trt\.com\.tr|cloudflare|ciner|tabii/i;
 
-// Kategori kutularinin simgeleri (Android'de drawable; burada emoji ile esdeger)
+// category_* degerleriyle eslesen simgeler (Android'de drawable, burada emoji)
 const CATEGORY_ICON = {
-  "Tümü": "▦", "Tumü": "▦", "Türk Kanalları": "📺", "Spor": "🏆",
-  "Derbiler": "⚽", "Sinema": "🍿", "Belgesel": "🎞", "Ulusal": "🌐",
-  "Haber": "📰", "Çocuk": "🧸", "Dini": "🕌", "Müzik": "🎵", "Music": "🎵",
-  "Genel": "📡", "General": "📡", "Yerli Diziler": "🎭", "Yerli Filmler": "🎬",
-  "Yabancı Diziler": "🎥", "Azerbaycan": "🇦🇿"
+  "Tümü":"▦","Türk Kanalları":"📺","Haber":"📰","Spor":"🏆","Film":"🎬",
+  "Sinema":"🍿","Netflix":"🎞","Çocuk":"🧸","Müzik":"🎵","Belgesel":"🎥",
+  "Dini":"🕌","Derbiler":"⚽","Ulusal":"🌐","Yerli Diziler":"🎭",
+  "Yerli Filmler":"🎬","Yabancı Diziler":"🎥","Azerbaycan":"🇦🇿",
+  "Genel":"📡","General":"📡","Music":"🎵"
 };
-const ALL_CATEGORY = "Tümü";
 
 let CHANNELS = [];
-let CATEGORY_COUNTS = new Map();
-let activeCategory = ALL_CATEGORY;
+let COUNTS = new Map();
+let activeCategory = S.all;
 let query = "";
 let current = null;
 let hls = null;
+let lastFocused = null;
 
 const $ = id => document.getElementById(id);
 
@@ -96,7 +122,7 @@ async function fetchText(url) {
     if (direct.ok) return await direct.text();
   } catch (_) { /* CORS: Worker */ }
   const proxied = await fetch(`${WORKER_BASE}/?url=${encodeURIComponent(url)}`);
-  if (!proxied.ok) throw new Error("Kaynak alinamadi");
+  if (!proxied.ok) throw new Error("kaynak alinamadi");
   return await proxied.text();
 }
 
@@ -130,11 +156,11 @@ async function loadCatalogue() {
   return out;
 }
 
-// ---------- kategori ekrani ----------
+// ---------- kategori ekranı ----------
 
-function buildCategoryCounts() {
-  CATEGORY_COUNTS = new Map();
-  for (const ch of CHANNELS) CATEGORY_COUNTS.set(ch.group, (CATEGORY_COUNTS.get(ch.group) || 0) + 1);
+function buildCounts() {
+  COUNTS = new Map();
+  for (const ch of CHANNELS) COUNTS.set(ch.group, (COUNTS.get(ch.group) || 0) + 1);
 }
 
 function renderCategories() {
@@ -142,42 +168,42 @@ function renderCategories() {
   box.innerHTML = "";
   $("list").innerHTML = "";
   $("msg").textContent = "";
+  $("btnBack").classList.remove("on");
 
-  const total = CHANNELS.length;
-  $("statusline").textContent = `${CATEGORY_COUNTS.size} kategori · Bir kategori seçin`;
+  $("statusline").textContent = S.categoryCount(COUNTS.size, S.selectCategory);
 
-  const tiles = [[ALL_CATEGORY, total],
-    ...[...CATEGORY_COUNTS.entries()].sort((a, b) => a[0].localeCompare(b[0], "tr"))];
+  const tiles = [[S.all, CHANNELS.length],
+    ...[...COUNTS.entries()].sort((a, b) => a[0].localeCompare(b[0], "tr"))];
 
   for (const [name, count] of tiles) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.innerHTML =
-      `<span class="emj">${CATEGORY_ICON[name] || "📺"}</span>` +
-      `<span class="nm"></span>` +
-      `<span class="cnt">${count} içerik</span>`;
-    button.querySelector(".nm").textContent = name;
-    button.onclick = () => openCategory(name);
-    box.appendChild(button);
+    const b = document.createElement("button");
+    b.type = "button";
+    b.innerHTML = `<span class="emj">${CATEGORY_ICON[name] || "📺"}</span>` +
+                  `<span class="nm"></span>` +
+                  `<span class="cnt">${S.contentCount(count)}</span>`;
+    b.querySelector(".nm").textContent = name;
+    b.onclick = () => openCategory(name);
+    box.appendChild(b);
   }
 }
 
-// ---------- kanal ekrani ----------
+// ---------- kanal listesi ----------
 
 function renderChannels() {
   const needle = query.trim().toLowerCase();
   const rows = CHANNELS.filter(ch =>
-    (activeCategory === ALL_CATEGORY || ch.group === activeCategory) &&
+    (activeCategory === S.all || ch.group === activeCategory) &&
     (!needle || ch.name.toLowerCase().includes(needle))
   );
 
   const list = $("list");
   list.innerHTML = "";
-  $("statusline").textContent = `${rows.length} kanal`;
-  $("msg").textContent = rows.length ? "" : "Sonuç yok";
+  $("statusline").textContent = S.channelCount(rows.length);
+  $("msg").textContent = rows.length ? "" : S.noSearchResults;
 
   for (const ch of rows) {
     const li = document.createElement("li");
+    li.tabIndex = 0;
 
     if (ch.logo) {
       const img = document.createElement("img");
@@ -207,30 +233,25 @@ function renderChannels() {
 }
 
 function placeholderTile() {
-  const div = document.createElement("div");
-  div.className = "ph";
-  div.textContent = "📺";
-  return div;
+  const d = document.createElement("div");
+  d.className = "ph"; d.textContent = "📺";
+  return d;
 }
 
 function openCategory(name) {
   activeCategory = name;
-  query = "";
-  $("q").value = "";
+  query = ""; $("q").value = "";
   $("cats").innerHTML = "";
   $("btnBack").classList.add("on");
   $("sectionTitle").textContent = name;
   renderChannels();
-  $("list").scrollIntoView({ block: "start" });
   document.querySelector(".scroll").scrollTop = 0;
 }
 
 function backToCategories() {
-  activeCategory = ALL_CATEGORY;
-  $("btnBack").classList.remove("on");
+  activeCategory = S.all;
+  $("q").value = ""; query = "";
   $("sectionTitle").textContent = "Kategoriler";
-  $("q").value = "";
-  query = "";
   renderCategories();
   document.querySelector(".scroll").scrollTop = 0;
 }
@@ -241,22 +262,6 @@ function needsHeaders(ch) {
   return Boolean(ch.referer || ch.userAgent || ch.xRequestedWith) || HEADER_HOSTS.test(ch.url);
 }
 
-/** Cihaza uygun seçenekler; oynatıcı kuruluysa ilk tutan açılır. */
-function externalLinks(ch) {
-  const u = ch.url;
-  const wrap = u.replace(/#/g, "%23").replace(/;/g, "%3B");
-  const out = [];
-
-  // Android: intent semasi (VLC, sonra MX Player, sonra varsayilan oynatici)
-  out.push({ label: "VLC ile aç", href: `intent:${wrap}#Intent;action=android.intent.action.VIEW;type=video/*;package=org.videolan.vlc;end` });
-  out.push({ label: "MX Player ile aç", href: `intent:${wrap}#Intent;action=android.intent.action.VIEW;type=video/*;package=com.mxtech.videoplayer.ad;end` });
-  out.push({ label: "Cihazdaki oynatıcıda aç", href: `intent:${wrap}#Intent;action=android.intent.action.VIEW;type=video/*;end` });
-  // iOS / masaustu
-  out.push({ label: "VLC ile aç (iOS)", href: `vlc-x-callback://x-callback-url/stream?url=${encodeURIComponent(u)}` });
-  out.push({ label: "Bağlantıyı aç", href: u });
-  return out;
-}
-
 function openChannel(ch) {
   current = ch;
   $("ptitle").textContent = ch.name;
@@ -265,11 +270,11 @@ function openChannel(ch) {
   $("delegate").style.display = "none";
 
   if (/\.mpd(\?|$)/i.test(ch.url)) {
-    delegate(ch, "MPD (DASH) akışı tarayıcıda oynatılamaz.");
+    delegate(S.playbackUnavailable + "\n(MPD/DASH akışı tarayıcıda oynatılamaz.)");
     return;
   }
   if (needsHeaders(ch)) {
-    delegate(ch, "Bu kanal referer/user-agent başlığı istiyor. Tarayıcı bu başlıkları gönderemez; oynatıcıya devredelim.");
+    delegate(`${S.playbackUnavailable}\n\n${S.sourcePending}: bu kaynak referer / user-agent başlığı istiyor. Tarayıcı bu başlıkları gönderemediği için akış açılamıyor.`);
     return;
   }
   play(ch);
@@ -277,11 +282,12 @@ function openChannel(ch) {
 
 function play(ch) {
   const video = $("video");
+  $("msg").textContent = "";
   const nativeHls = video.canPlayType("application/vnd.apple.mpegurl") !== "";
 
   if (nativeHls) {
     video.src = ch.url;
-    video.play().catch(() => delegate(ch, "Akış açılamadı."));
+    video.play().catch(() => delegate(S.playbackFailed));
     return;
   }
   if (typeof Hls !== "undefined" && Hls.isSupported()) {
@@ -289,31 +295,35 @@ function play(ch) {
     hls.loadSource(ch.url);
     hls.attachMedia(video);
     hls.on(Hls.Events.MANIFEST_PARSED, () => video.play().catch(() => {}));
-    hls.on(Hls.Events.ERROR, (_e, d) => { if (d.fatal) delegate(ch, "Akış hatası."); });
+    hls.on(Hls.Events.ERROR, (_e, d) => { if (d.fatal) delegate(S.playbackFailed); });
     return;
   }
   video.src = ch.url;
-  video.play().catch(() => delegate(ch, "Akış açılamadı."));
+  video.play().catch(() => delegate(S.playbackFailed));
 }
 
-function delegate(ch, message) {
+function delegate(message) {
   stopPlayback();
   const box = $("delegate");
   box.innerHTML = "";
+
   const p = document.createElement("p");
   p.textContent = message;
   box.appendChild(p);
 
-  for (const l of externalLinks(ch)) {
-    const a = document.createElement("a");
-    a.textContent = l.label;
-    a.href = l.href;
-    if (!/^(intent|vlc)/i.test(l.href)) { a.target = "_blank"; a.rel = "noopener"; }
-    box.appendChild(a);
-  }
-  const s = document.createElement("small");
-  s.textContent = "Oynatıcı kurulu değilse kurup tekrar dene. Bağlantı cihazdaki oynatıcıyı açar ve başlıkları o gönderir.";
-  box.appendChild(s);
+  const back = document.createElement("button");
+  back.textContent = S.backToChannels;
+  back.onclick = () => {
+    $("delegate").style.display = "none";
+    $("player").classList.remove("on");
+  };
+  box.appendChild(back);
+
+  const retry = document.createElement("button");
+  retry.textContent = S.reloadStream;
+  retry.onclick = () => { if (current) openChannel(current); };
+  box.appendChild(retry);
+
   box.style.display = "flex";
 }
 
@@ -335,12 +345,9 @@ $("btnBack").onclick = backToCategories;
 
 $("q").addEventListener("input", e => {
   query = e.target.value;
-  if (activeCategory === ALL_CATEGORY && !$("list").children.length) {
-    $("cats").innerHTML = "";
-    $("msg").textContent = "";
-  }
-  renderChannels();
   $("cats").innerHTML = "";
+  if (!$("btnBack").classList.contains("on")) $("sectionTitle").textContent = S.playerChannels;
+  renderChannels();
 });
 
 $("btnClear").onclick = () => { $("q").value = ""; query = ""; renderChannels(); };
@@ -349,28 +356,30 @@ $("btnPause").onclick = () => {
   const v = $("video");
   if (v.paused) v.play().catch(() => {}); else v.pause();
 };
-
 $("btnReconnect").onclick = () => { if (current) openChannel(current); };
+$("btnPrev").onclick = () => step(-1);
+$("btnNext").onclick = () => step(1);
 
-$("btnPrev").onclick = () => stepChannel(-1);
-$("btnNext").onclick = () => stepChannel(1);
-
-function stepChannel(delta) {
-  const rows = CHANNELS.filter(ch => activeCategory === ALL_CATEGORY || ch.group === activeCategory);
+function step(delta) {
+  const rows = CHANNELS.filter(ch => activeCategory === S.all || ch.group === activeCategory);
   const i = rows.findIndex(c => c.url === current?.url);
   if (i < 0 || !rows.length) return;
-  const next = rows[(i + delta + rows.length) % rows.length];
-  openChannel(next);
+  openChannel(rows[(i + delta + rows.length) % rows.length]);
 }
 
-// ---------- basla ----------
+// ---------- başlat ----------
 
 (async () => {
-  $("msg").textContent = "Kanallar yükleniyor…";
+  $("sectionTitle").textContent = "Kategoriler";
+  $("msg").textContent = S.loadingChannels;
+  $("foot").textContent = S.footer();
+  $("mirrorLabel").textContent = S.btnMirror;
+  $("q").placeholder = S.searchHint;
+
   CHANNELS = await loadCatalogue();
-  buildCategoryCounts();
-  $("msg").textContent = "";
-  $("libraryFooter", "");
+  buildCounts();
+  $("msg").textContent = CHANNELS.length ? "" : S.noChannel;
   renderCategories();
+
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 })();

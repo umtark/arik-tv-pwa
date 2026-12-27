@@ -19,21 +19,22 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{margin:0;height:100%;}
 body{
-  background:var(--bg); color:var(--text);
+  background:var(--bg);color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-  display:flex; flex-direction:column; overflow:hidden;
+  display:flex;flex-direction:column;overflow:hidden;
   padding-top:env(safe-area-inset-top);
 }
 
-/* ---------- Ust bolum (activity_main.xml) ---------- */
+/* Üst satır (activity_main.xml): 20dp yatay, 20sp başlık */
 .top{padding:6px 20px 2px;display:flex;align-items:center;flex:0 0 auto;}
-.top h1{margin:0;font-size:24px;font-weight:700;letter-spacing:.4px;flex:1;color:var(--text);}
+.top h1{margin:0;font-size:24px;font-weight:700;letter-spacing:.4px;flex:1;}
 .gear{
   width:52px;height:52px;flex:0 0 auto;margin-left:12px;
   border:1.5px solid var(--outline);border-radius:16px;
   background:transparent;color:var(--text);font-size:24px;line-height:1;
 }
 
+/* btn_mirror: OutlinedButton, corner 12dp, minHeight 36dp */
 .mirror{
   display:flex;align-items:center;justify-content:center;gap:10px;
   margin:6px 20px 0;width:calc(100% - 40px);min-height:48px;
@@ -45,7 +46,7 @@ body{
 
 .section{margin:10px 20px 0;font-size:17px;font-weight:700;flex:0 0 auto;}
 
-/* Arama kutusu: OutlinedBox 12dp kose, 48dp yukseklik */
+/* search_hint / OutlinedBox 12dp köşe 48dp yükseklik */
 .search{position:relative;margin:8px 20px 0;flex:0 0 auto;}
 .search input{
   width:100%;min-height:52px;padding:10px 44px;
@@ -62,7 +63,7 @@ body{
 }
 #statusline{margin:4px 20px 0;font-size:12px;color:var(--text2);flex:0 0 auto;}
 
-/* Geri satiri: kategori icinde (btnBackToCategories) */
+/* back / appearance_back_to_categories */
 .back{
   display:none;align-items:center;justify-content:center;gap:10px;
   margin:8px 20px 0;width:calc(100% - 40px);min-height:48px;
@@ -71,12 +72,10 @@ body{
 }
 .back.on{display:flex;}
 
-/* ---------- Kategori kutulari: 3 sutun, 14dp kose, 88dp min ---------- */
+/* item_category_tile: 14dp köşe, 88dp min, 3dp aralık */
 .scroll{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
   padding:8px 16px calc(env(safe-area-inset-bottom) + 20px);}
-#cats{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
-}
+#cats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
 #cats button{
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:4px;min-height:104px;padding:8px 6px;
@@ -89,7 +88,7 @@ body{
 #cats button .cnt{font-size:12px;font-weight:400;color:var(--text2);}
 #cats button.on{border-color:var(--accent);background:var(--accent-soft);}
 
-/* ---------- Kanal kartlari: 88dp min, 14dp kose, 80x64 logo ---------- */
+/* item_channel: 88dp min, 14dp köşe, 80x64 logo, 8dp alt boşluk */
 #list{list-style:none;margin:0;padding:0;}
 #list li{
   display:flex;align-items:center;gap:14px;
@@ -116,7 +115,7 @@ body{
 #msg{padding:32px;text-align:center;color:var(--text2);font-size:16px;}
 .foot{padding:10px 20px;text-align:center;font-size:12px;color:var(--text2);flex:0 0 auto;}
 
-/* ---------- Oynatici (activity_player.xml) ---------- */
+/* activity_player.xml */
 #player{position:fixed;inset:0;background:#000;display:none;z-index:20;flex-direction:column;}
 #player.on{display:flex;}
 #player video{flex:1;width:100%;min-height:0;background:#000;object-fit:contain;}
@@ -127,10 +126,9 @@ body{
 }
 #ptitle{flex:1;color:#fff;font-size:19px;font-weight:700;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+/* playback_portrait_controls: 48dp düğmeler, eşit genişlik */
 .controls{display:flex;height:52px;flex:0 0 auto;}
-.controls button{
-  flex:1;height:52px;border:0;background:transparent;color:#fff;font-size:22px;
-}
+.controls button{flex:1;height:52px;border:0;background:transparent;color:#fff;font-size:22px;}
 .controls button:active{background:rgba(255,255,255,.1);}
 
 #delegate{
@@ -138,27 +136,27 @@ body{
   align-items:center;justify-content:center;gap:14px;padding:28px;
   background:rgba(0,0,0,.88);color:#fff;text-align:center;overflow-y:auto;
 }
-#delegate p{margin:0;font-size:16px;line-height:1.4;}
-#delegate a{
-  display:block;min-width:250px;padding:14px 20px;
+#delegate p{margin:0;font-size:16px;line-height:1.4;white-space:pre-line;}
+#delegate button{
+  min-width:250px;padding:14px 20px;
   border:1px solid var(--accent);border-radius:12px;
-  color:var(--accent);text-decoration:none;font-size:15px;font-weight:500;
+  background:transparent;color:var(--accent);font-size:15px;font-weight:500;
 }
 #delegate small{color:var(--text2);font-size:12px;max-width:320px;line-height:1.4;}
 </style>
 </head>
 <body>
 
+<!-- libraryRoot -->
 <div class="top">
   <h1>ARİK TV</h1>
   <button class="gear" id="btnSettings" aria-label="Ayarlar">&#9881;</button>
 </div>
 
-<button class="mirror" id="btnMirror"><span class="ic">&#128421;</span> Ekran Yansıt</button>
+<button class="mirror" id="btnMirror"><span class="ic">&#128421;</span> <span id="mirrorLabel">Ekran Yansıt</span></button>
 
 <div class="section" id="sectionTitle">Kategoriler</div>
-
-<button class="back" id="btnBack">&#8592; Kategorilere dön</button>
+<button class="back" id="btnBack">&#8249; Kategorilere dön</button>
 
 <div class="search">
   <span class="lens">&#128269;</span>
@@ -173,8 +171,9 @@ body{
   <ul id="list"></ul>
 </div>
 
-<div class="foot">&copy; Ümit Arık 2024 - 2026</div>
+<div class="foot" id="foot"></div>
 
+<!-- playbackRoot -->
 <div id="player">
   <div class="bar">
     <button id="close" aria-label="Geri">&#8592;</button>
@@ -182,10 +181,10 @@ body{
   </div>
   <video id="video" controls playsinline webkit-playsinline></video>
   <div class="controls">
-    <button id="btnPrev" aria-label="Önceki">&#9198;</button>
-    <button id="btnPause" aria-label="Duraklat">&#10073;&#10073;</button>
-    <button id="btnReconnect" aria-label="Yenile">&#8635;</button>
-    <button id="btnNext" aria-label="Sonraki">&#9197;</button>
+    <button id="btnPrev" aria-label="Önceki kanal">&#9198;</button>
+    <button id="btnPause" aria-label="Duraklat">&#9199;</button>
+    <button id="btnReconnect" aria-label="Yayını yeniden yükle">&#8635;</button>
+    <button id="btnNext" aria-label="Sonraki kanal">&#9197;</button>
   </div>
   <div id="delegate"></div>
 </div>
